@@ -1,0 +1,61 @@
+.centered {
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: var(--eyebrow-tracking, 0.16em);
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+.eyebrow::before,
+.centered .eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--flame), var(--coral));
+  border-radius: 2px;
+}
+
+.centered .eyebrow::after {
+  background: linear-gradient(90deg, var(--coral), var(--flame));
+}
+
+.title {
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  margin: 0.55rem 0 0.8rem;
+}
+
+.highlight {
+  background: linear-gradient(92deg, var(--flame), var(--coral) 55%, var(--magenta));
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 5s ease infinite;
+}
+
+.lead {
+  color: var(--lead-color, var(--muted));
+  font-size: 1.06rem;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.centered .lead {
+  margin-inline: auto;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}

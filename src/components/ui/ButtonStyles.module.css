@@ -1,0 +1,86 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+/* Light sweep on hover */
+.button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 55%), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s;
+}
+
+.button:hover::after {
+  left: 130%;
+}
+
+.primary {
+  background: linear-gradient(95deg, var(--coral), var(--coral-light));
+  color: #fff;
+  box-shadow: 0 14px 30px -10px rgb(239 89 88 / 65%);
+}
+
+.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 38px -10px rgb(239 89 88 / 75%);
+}
+
+.ghost {
+  background: rgb(255 255 255 / 70%);
+  border: 1.5px solid var(--green);
+  color: var(--green);
+}
+
+.ghost:hover {
+  background: var(--green);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.small {
+  padding: 0.62rem 1.25rem;
+  font-size: 0.86rem;
+}
+
+.compact {
+  padding: 0.65rem 1.35rem;
+  font-size: 0.95rem;
+}
+
+.medium {
+  padding: 0.9rem 1.7rem;
+  font-size: 0.95rem;
+}
+
+.large {
+  padding: 1rem 1.2rem;
+  font-size: 1.02rem;
+}
+
+.fullWidth {
+  width: 100%;
+  justify-content: center;
+}
+
+.arrow {
+  transition: transform 0.25s;
+}
+
+.button:hover .arrow {
+  transform: translateX(4px);
+}

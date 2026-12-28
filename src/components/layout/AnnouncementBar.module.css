@@ -1,0 +1,37 @@
+.bar {
+  overflow: hidden;
+  padding: 0.72rem 0;
+  background: #f7ead9;
+  color: #4a3f30;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 26s linear infinite;
+}
+
+.bar:hover .track {
+  animation-play-state: paused;
+}
+
+.track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0 1.6rem;
+  white-space: nowrap;
+}
+
+.track span::after {
+  content: "✦";
+  color: #8a7a63;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

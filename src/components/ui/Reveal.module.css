@@ -1,0 +1,26 @@
+/* Content is only hidden when JavaScript can reveal it again. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.85s var(--ease-out),
+      transform 0.85s var(--ease-out);
+  }
+
+  .up {
+    transform: translateY(36px);
+  }
+
+  .left {
+    transform: translateX(-26px);
+  }
+
+  .right {
+    transform: translateX(26px);
+  }
+
+  .visible {
+    opacity: 1;
+    transform: none;
+  }
+}

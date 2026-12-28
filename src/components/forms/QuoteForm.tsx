@@ -1,0 +1,160 @@
+"use client";
+
+import type { ReactNode, SubmitEvent } from "react";
+import { useQuote } from "@/components/forms/QuoteProvider";
+import { buttonClass } from "@/components/ui/ButtonStyles";
+import RobotAssistant from "@/components/ui/robot-assistant/RobotAssistant";
+import { MATERIALS } from "@/data/customization";
+import {
+  QUOTE_NAME_FIELD_ID,
+  QUOTE_ROBOT_MESSAGE,
+  buildQuoteMailto,
+  quoteMessage,
+} from "@/lib/quote";
+import styles from "@/app/allCss/form.module.css";
+
+const UNITS = ["inches", "cm", "mm"];
+const PRINTING_METHODS = [
+  "Offset Printing",
+  "Digital Printing",
+  "CMYK Full Colour",
+  "Pantone (PMS)",
+];
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className={styles.field}>
+      <span>{label}</span>
+      {children}
+    </label>
+  );
+}
+
+interface SelectProps {
+  name: string;
+  placeholder: string;
+  options: string[];
+}
+
+function Select({ name, placeholder, options }: SelectProps) {
+  return (
+    <select name={name}>
+      <option value="">{placeholder}</option>
+      {options.map((option) => (
+        <option key={option}>{option}</option>
+      ))}
+    </select>
+  );
+}
+
+export default function QuoteForm() {
+  const { subject } = useQuote();
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    window.location.href = buildQuoteMailto(new FormData(event.currentTarget));
+  }
+
+  return (
+    <form
+      className={styles.form}
+      onSubmit={handleSubmit}
+      aria-label="Get a custom packaging quote"
+    >
+      <div className={styles.header}>
+        <h2>Get a Custom Packaging Quote</h2>
+        <p>
+          Takes about 1 minute. Share the basics and we&apos;ll send a free
+          custom quote within 24 hours. No payment required.
+        </p>
+      </div>
+
+      <div className={styles.sizeRow}>
+        <Field label="Length">
+          <input name="length" type="number" min="0" step="any" placeholder="Length (in)" />
+        </Field>
+        <Field label="Width">
+          <input name="width" type="number" min="0" step="any" placeholder="Width (in)" />
+        </Field>
+        <Field label="Height">
+          <input name="height" type="number" min="0" step="any" placeholder="Height (in)" />
+        </Field>
+        <Field label="Unit">
+          <Select name="unit" placeholder="Unit" options={UNITS} />
+        </Field>
+        <Field label="Quantity">
+          <input name="quantity" type="number" min="1" placeholder="Quantity" />
+        </Field>
+      </div>
+
+      <div className={styles.specRow}>
+        <Field label="Material">
+          <Select
+            name="material"
+            placeholder="Select / Not sure"
+            options={MATERIALS.map((material) => material.name)}
+          />
+        </Field>
+        <Field label="Printing">
+          <Select
+            name="printing"
+            placeholder="Select / Not sure"
+            options={PRINTING_METHODS}
+          />
+        </Field>
+        <Field label="Upload Artwork">
+          <input name="artwork" type="file" />
+        </Field>
+      </div>
+
+      <h3 className={styles.contactTitle}>Contact Information</h3>
+      <div className={styles.contactRow}>
+        <Field label="Name *">
+          <input
+            id={QUOTE_NAME_FIELD_ID}
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            placeholder="Name"
+          />
+        </Field>
+        <Field label="Email *">
+          <input name="email" type="email" autoComplete="email" required placeholder="Email" />
+        </Field>
+        <Field label="Phone">
+          <input name="phone" type="tel" autoComplete="tel" placeholder="Phone" />
+        </Field>
+        <Field label="Brand Name / Website">
+          <input name="brand" type="text" placeholder="Brand Name / Website" />
+        </Field>
+      </div>
+
+      <Field label="Message">
+        {/* The key resets the field when the visitor picks another product. */}
+        <textarea
+          key={subject}
+          name="message"
+          rows={4}
+          placeholder="Message"
+          defaultValue={subject && quoteMessage(subject)}
+        />
+      </Field>
+
+      <div className={styles.actions}>
+        <RobotAssistant message={QUOTE_ROBOT_MESSAGE}>
+          <button
+            type="submit"
+            className={buttonClass({ size: "large", fullWidth: true })}
+          >
+            Get My Free Quote
+          </button>
+        </RobotAssistant>
+      </div>
+      <p className={styles.note}>
+        No payment required. Your information is only used to prepare your
+        quote.
+      </p>
+    </form>
+  );
+}

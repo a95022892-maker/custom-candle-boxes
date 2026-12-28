@@ -1,0 +1,17 @@
+.button {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.25s;
+}
+
+.button:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+  transform: rotate(-8deg) scale(1.06);
+}

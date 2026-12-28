@@ -1,0 +1,43 @@
+.quote,
+.toTop {
+  position: fixed;
+  bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+}
+
+.quote {
+  right: 1.1rem;
+  visibility: hidden;
+  transform: translateY(120px);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 1.2, 0.4, 1),
+    visibility 0.5s;
+}
+
+.toTop {
+  left: 1.1rem;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--cream-text);
+  box-shadow: 0 16px 30px -12px rgb(34 57 43 / 60%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: 0.4s;
+}
+
+.toTop:hover {
+  background: var(--coral);
+  color: #fff;
+}
+
+.visible .quote,
+.visible .toTop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}

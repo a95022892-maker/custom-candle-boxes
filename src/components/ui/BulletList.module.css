@@ -1,0 +1,31 @@
+.list {
+  list-style: none;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.list li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.42rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--flame), var(--coral));
+  box-shadow: 0 2px 6px rgb(239 89 88 / 45%);
+}
+
+.list.large li {
+  font-size: 0.96rem;
+  margin-bottom: 0.55rem;
+}

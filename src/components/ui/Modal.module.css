@@ -1,0 +1,44 @@
+.modal {
+  width: min(760px, 92%);
+  max-height: 88vh;
+  margin: auto;
+  padding: 1.8rem;
+  border: none;
+  border-radius: 26px;
+  background: var(--cream);
+  color: var(--ink);
+  overflow: auto;
+}
+
+.modal[open] {
+  animation: popIn 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.modal::backdrop {
+  background: rgb(34 57 43 / 74%);
+  backdrop-filter: blur(8px);
+}
+
+.modal.top {
+  width: min(640px, 92%);
+  margin-top: 12vh;
+  padding: 1.6rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.header h2 {
+  font-size: 1.35rem;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+}

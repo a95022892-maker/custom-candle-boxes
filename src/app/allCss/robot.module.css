@@ -1,0 +1,180 @@
+.root {
+  --robot-width: 142px;
+  --robot-right: 14px;
+  /* One artwork unit: the drawing is 190 units wide. */
+  --unit: calc(var(--robot-width) / 190);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+}
+
+/* Layers, back to front: robot, button, pressing arm, speech bubble. */
+.behind,
+.inFront,
+.bubble {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.behind,
+.inFront {
+  top: calc(var(--unit) * -150);
+  right: var(--robot-right);
+  width: var(--robot-width);
+}
+
+/* Cut off below the button's top edge, but free to move sideways and up. */
+.behind {
+  z-index: 0;
+  clip-path: inset(-30px -30px 0);
+}
+
+.button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+}
+
+.inFront {
+  z-index: 2;
+}
+
+.behind svg,
+.inFront svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Press feedback, drawn over the button without changing the button itself. */
+.pressEffect {
+  --finger-x: calc(100% - var(--robot-right) - var(--robot-width) + var(--unit) * 45);
+  --finger-y: calc(var(--unit) * 38);
+
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pressEffect span {
+  position: absolute;
+  opacity: 0;
+}
+
+.pressShade {
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 4px 12px rgb(120 25 30 / 55%);
+}
+
+.ripple,
+.fingerShadow {
+  top: var(--finger-y);
+  left: var(--finger-x);
+  border-radius: 50%;
+}
+
+.ripple {
+  width: 120px;
+  height: 120px;
+  margin: -60px;
+  background: radial-gradient(circle, rgb(255 255 255 / 15%) 30%, rgb(255 255 255 / 70%));
+}
+
+.fingerShadow {
+  width: 26px;
+  height: 16px;
+  margin: -6px -13px;
+  background: radial-gradient(closest-side, rgb(90 15 20 / 65%), transparent);
+}
+
+.bubble {
+  right: 0;
+  bottom: calc(100% + var(--unit) * 150 + 8px);
+  z-index: 3;
+  width: max-content;
+  max-width: min(236px, 100%);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 18px 36px -14px rgb(50 81 60 / 45%);
+  /* Grows out of its pointer */
+  transform-origin: calc(100% - var(--robot-right) - var(--robot-width) / 2) calc(100% + 8px);
+}
+
+/* Pointer, centred above the robot's head */
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--robot-right) + var(--robot-width) / 2 - 7px);
+  bottom: -7.5px;
+  width: 13px;
+  height: 13px;
+  border: solid var(--line);
+  border-width: 0 1px 1px 0;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .root {
+    --robot-width: 116px;
+    --robot-right: 0px;
+  }
+}
+
+/* For compact buttons, at every screen size */
+.small {
+  --robot-width: 88px;
+  --robot-right: 6px;
+}
+
+.small .bubble {
+  max-width: 190px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.82rem;
+}
+
+/* Hangs under the button, with the speech bubble to its left */
+.below .behind,
+.below .inFront {
+  top: 100%;
+}
+
+.below .behind {
+  clip-path: inset(-6px -30px -30px);
+}
+
+.below .pressEffect {
+  --finger-x: calc(100% - var(--robot-right) - var(--robot-width) + var(--unit) * 42);
+  --finger-y: calc(100% - var(--unit) * 18);
+}
+
+.below .bubble {
+  top: calc(100% + var(--unit) * 74);
+  right: calc(var(--robot-right) + var(--robot-width) + 4px);
+  bottom: auto;
+  max-width: none;
+  width: 190px;
+  translate: 0 -50%;
+  transform-origin: calc(100% + 8px) 50%;
+}
+
+.below .bubble::after {
+  top: calc(50% - 6.5px);
+  right: -7.5px;
+  bottom: auto;
+  border-width: 1px 1px 0 0;
+}
