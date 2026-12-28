@@ -16,7 +16,7 @@ import { ButtonArrow, buttonClass } from "@/components/ui/ButtonStyles";
 import MagneticLink from "@/components/ui/MagneticLink";
 import Modal from "@/components/ui/Modal";
 import Reveal from "@/components/ui/Reveal";
-import SectionHeading, { Eyebrow } from "@/components/ui/SectionHeading";
+import SectionHeading from "@/components/ui/SectionHeading";
 import {
   ADD_ONS,
   COLOR_SWATCHES,
@@ -27,7 +27,8 @@ import {
 import { DIELINES } from "@/data/dielines";
 import { FAQS } from "@/data/faqs";
 import { PROCESS_STEPS, TRUST_FEATURES } from "@/data/features";
-import { PRODUCT_FILTERS, PRODUCTS } from "@/data/products";
+import { MAILER_FEATURES, MAILER_FINISHES } from "@/data/mailer-boxes";
+import { PRODUCTS } from "@/data/products";
 import { classNames } from "@/lib/class-names";
 import { prefersReducedMotion } from "@/lib/motion";
 import { QUOTE_SECTION_HREF } from "@/lib/quote";
@@ -35,6 +36,7 @@ import { usePointerTransform } from "@/lib/use-pointer-transform";
 import type {
   Dieline,
   Faq,
+  MailerFeature,
   OptionCard,
   PanelTone,
   Product,
@@ -155,7 +157,6 @@ function Hero() {
       <Embers />
       <div className={classNames("container", styles.heroGrid)}>
         <div>
-          <Eyebrow>Custom Candle Packaging</Eyebrow>
           <HeroTitle />
           <p className={styles.heroIntro}>
             Make your candles stand out with custom-printed candle boxes that
@@ -239,7 +240,6 @@ function About() {
         </Reveal>
         <Reveal from="right" className={styles.aboutCopy}>
           <SectionHeading
-            eyebrow="Made For Your Brand"
             title="Custom Candle Packaging"
             highlight="Made to Fit Your Brand"
           />
@@ -302,12 +302,6 @@ function ProductCard({ product }: { product: Product }) {
 }
 
 function Products() {
-  const [filter, setFilter] =
-    useState<(typeof PRODUCT_FILTERS)[number]["value"]>("all");
-  const visibleProducts = PRODUCTS.filter(
-    (product) => filter === "all" || product.category === filter,
-  );
-
   return (
     <section className={classNames("section", styles.products)} id="products">
       <div className="container">
@@ -319,32 +313,100 @@ function Products() {
             lead="Discover our candle packaging solutions tailored to fit every candle shape, from delicate tea lights to luxury jars:"
           />
         </Reveal>
-        <Reveal>
-          <div
-            className={styles.productsFilters}
-            role="group"
-            aria-label="Filter products"
-          >
-            {PRODUCT_FILTERS.map(({ value, label }) => (
-              <button
-                key={value}
-                type="button"
-                className={styles.productsFilter}
-                aria-pressed={filter === value}
-                onClick={() => setFilter(value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </Reveal>
         <div className={styles.productsGrid}>
-          {visibleProducts.map((product) => (
+          {PRODUCTS.map((product) => (
             <Reveal key={product.name}>
               <ProductCard product={product} />
             </Reveal>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Mailer boxes ---------- */
+
+interface MailerFeatureRowProps {
+  feature: MailerFeature;
+  photoSide: "left" | "right";
+}
+
+function MailerFeatureRow({ feature, photoSide }: MailerFeatureRowProps) {
+  const { title, paragraphs, image, alt } = feature;
+  const photoOnLeft = photoSide === "left";
+
+  return (
+    <div
+      className={classNames(styles.mailerRow, photoOnLeft && styles.mailerPhotoLeft)}
+    >
+      <Reveal from={photoOnLeft ? "right" : "left"} className={styles.mailerCard}>
+        <h3>{title}</h3>
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </Reveal>
+      <Reveal from={photoSide} className={styles.mailerPhoto}>
+        <figure>
+          <Image src={image} alt={alt} fill sizes="(max-width: 820px) 92vw, 460px" />
+        </figure>
+      </Reveal>
+    </div>
+  );
+}
+
+function MailerBoxes() {
+  const [firstFeature, secondFeature] = MAILER_FEATURES;
+
+  return (
+    <section className={classNames("section", styles.mailer)} id="mailer-boxes">
+      <div className={classNames("container", styles.mailerContent)}>
+        <Reveal className={styles.mailerText}>
+          <h2>Turn Every Delivery Into a Memorable Brand Experience</h2>
+          <p>
+            Truly captivate your customers&apos; attention with every product
+            you send in custom mailer boxes. This type of packaging solution
+            does more than simply showcase your brand or product; it creates an
+            everlasting unboxing experience for your customers while giving your
+            brand a professional vibe.
+          </p>
+          <p>
+            These boxes work perfectly across industries to ship products and
+            deliver a customer experience. They are perfect for ecommerce
+            orders, subscription boxes, retail displays, corporate gifts, and
+            promotional kits.
+          </p>
+        </Reveal>
+
+        <MailerFeatureRow feature={firstFeature} photoSide="right" />
+
+        <Reveal className={styles.mailerText}>
+          <h2>Stylish, Durable, &amp; Eye-Catching Mailing Boxes</h2>
+          <p>
+            Do your products require protection while also needing to arrive in
+            style? Custom printed mailer boxes are the perfect approach. Our
+            custom mailer boxes are designed with your product&apos;s unique
+            requirements in mind, so with each shipment, you can leave a lasting
+            impression on your customers.
+          </p>
+          <p>
+            Our custom printed mailer boxes are made from E-flute 32 ECT
+            corrugated cardboard with a flute thickness of 1/16. However, if you
+            need to ship a heavyweight product, we also have an option of
+            B-flute (1/8&quot;) corrugated cardboard that can withstand heavy
+            products while ensuring safe delivery and the same unboxing
+            experience.
+          </p>
+          <p>
+            Not only this, but you can also print your mailer boxes with branded
+            logos, artwork, and custom artwork, as we use digital and offset
+            printing techniques. Also, you can enhance the overall appeal with
+            the right finishing and add-on options, such as:
+          </p>
+          <BulletList items={MAILER_FINISHES} />
+        </Reveal>
+
+        <MailerFeatureRow feature={secondFeature} photoSide="left" />
       </div>
     </section>
   );
@@ -808,6 +870,7 @@ export default function HomePage() {
       <Hero />
       <About />
       <Products />
+      <MailerBoxes />
       <Process />
       <DielineStudio />
       <Customizer />

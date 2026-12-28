@@ -25,6 +25,13 @@ export interface Product {
   highlights: string[];
 }
 
+export interface MailerFeature {
+  title: string;
+  paragraphs: string[];
+  image: string;
+  alt: string;
+}
+
 export interface BoxStyle {
   name: string;
   tagline: string;

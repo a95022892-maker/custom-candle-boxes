@@ -1,12 +1,4 @@
-import type { Product, ProductCategory } from "@/types";
-
-export const PRODUCT_FILTERS: { value: ProductCategory | "all"; label: string }[] = [
-  { value: "all", label: "All Styles" },
-  { value: "retail", label: "Retail" },
-  { value: "shipping", label: "Shipping" },
-  { value: "luxury", label: "Luxury" },
-  { value: "inserts", label: "Inserts" },
-];
+import type { Product } from "@/types";
 
 export const PRODUCTS: Product[] = [
   {

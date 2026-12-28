@@ -1,6 +1,6 @@
 import styles from "./SectionHeading.module.css";
 
-export function Eyebrow({ children }: { children: string }) {
+function Eyebrow({ children }: { children: string }) {
   return <span className={styles.eyebrow}>{children}</span>;
 }
 
