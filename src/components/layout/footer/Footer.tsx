@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/Icons";
 import { FOOTER_COLUMNS, SITE, SOCIAL_LINKS } from "@/data/site";
 import { classNames } from "@/lib/class-names";
-import styles from "@/app/allCss/footer.module.css";
+import styles from "@/app/allCss/template/footer.module.css";
 
 const SOCIALS = [
   { label: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FacebookIcon },
@@ -27,7 +27,7 @@ export default function Footer() {
             <Link href="/#top">
               <Image
                 className={styles.logo}
-                src="/images/logo.png"
+                src="/images/home/candle.logo/logo.png"
                 alt={`${SITE.name} home`}
                 width={760}
                 height={237}

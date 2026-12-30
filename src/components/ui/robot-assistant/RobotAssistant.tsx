@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { classNames } from "@/lib/class-names";
 import { RobotArmInFront, RobotBehindButton } from "./RobotArtwork";
 import type { RobotPlacement } from "./robot-timeline";
-import styles from "@/app/allCss/robot.module.css";
+import styles from "@/app/allCss/template/robot.module.css";
 import { useRobotAnimation } from "./use-robot-animation";
 
 interface RobotAssistantProps {

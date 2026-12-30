@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { type MouseEvent, useEffect, useRef } from "react";
+import ProductLink from "@/components/forms/ProductLink";
 import QuoteLink from "@/components/forms/QuoteLink";
 import { BOX_STYLES } from "@/data/box-styles";
 import {
@@ -10,8 +11,12 @@ import {
   STATE_PERKS,
 } from "@/data/navigation";
 import { classNames } from "@/lib/class-names";
-import { QUOTE_SECTION_HREF, stateQuoteSubject } from "@/lib/quote";
-import styles from "@/app/allCss/header.module.css";
+import {
+  QUOTE_SECTION_HREF,
+  scrollToQuoteForm,
+  stateQuoteSubject,
+} from "@/lib/quote";
+import styles from "@/app/allCss/template/header.module.css";
 
 export type MegaMenuId = "products" | "states";
 
@@ -22,7 +27,7 @@ interface FeatureProps {
   title: string;
   text: string;
   action: string;
-  onClick: () => void;
+  onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 function Feature({ href, image, alt, title, text, action, onClick }: FeatureProps) {
@@ -69,14 +74,14 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
         <div>
           <span className={styles.megaHeading}>Shop Products</span>
           {PRODUCT_LINKS.map((product) => (
-            <QuoteLink
+            <ProductLink
               key={product}
-              subject={product}
+              product={product}
               className={styles.megaLink}
               onClick={onNavigate}
             >
               {product}
-            </QuoteLink>
+            </ProductLink>
           ))}
           <Link
             href="/#products"
@@ -88,7 +93,7 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
         </div>
         <Feature
           href="/#products"
-          image="/images/box-styles/magnetic-open.jpg"
+          image="/images/home/box-styles/magnetic-open.jpg"
           alt="Magnetic rigid candle box open with candle inside"
           title="Magnetic Rigid Boxes"
           text="Luxury packaging for candle gifts"
@@ -120,12 +125,15 @@ function StatesPanel({ onNavigate }: { onNavigate: () => void }) {
         </div>
         <Feature
           href={QUOTE_SECTION_HREF}
-          image="/images/box-styles/mailer-open.jpg"
+          image="/images/home/box-styles/mailer-open.jpg"
           alt="Mailer candle box open with candle inside"
           title="Free shipping, every state"
           text="Mailer boxes built for glass jars & scent"
           action="Get a free quote"
-          onClick={onNavigate}
+          onClick={(event) => {
+            scrollToQuoteForm(event);
+            onNavigate();
+          }}
         />
       </div>
       <Perks items={STATE_PERKS} />
@@ -152,7 +160,7 @@ export default function MegaMenu({ id, label, openMenu, onChange }: MegaMenuProp
   useEffect(() => {
     if (!open) return;
 
-    const closeOnOutsideClick = (event: MouseEvent) => {
+    const closeOnOutsideClick = (event: globalThis.MouseEvent) => {
       if (!ref.current?.contains(event.target as Node)) onChange(null);
     };
     const closeOnEscape = (event: KeyboardEvent) => {

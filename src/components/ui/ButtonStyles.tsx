@@ -1,5 +1,5 @@
 import { classNames } from "@/lib/class-names";
-import styles from "./ButtonStyles.module.css";
+import styles from "@/app/allCss/template/button.module.css";
 
 interface ButtonStyle {
   variant?: "primary" | "ghost";

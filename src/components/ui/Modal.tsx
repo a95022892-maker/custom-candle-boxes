@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import IconButton from "@/components/ui/IconButton";
 import { classNames } from "@/lib/class-names";
-import styles from "./Modal.module.css";
+import styles from "@/app/allCss/template/modal.module.css";
 
 interface ModalProps {
   open: boolean;

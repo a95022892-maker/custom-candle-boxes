@@ -2,28 +2,21 @@
 
 import Image from "next/image";
 import {
-  type KeyboardEvent,
   type Ref,
   useEffect,
-  useId,
   useRef,
   useState,
 } from "react";
 import QuoteForm from "@/components/forms/QuoteForm";
-import QuoteLink from "@/components/forms/QuoteLink";
+import ProductLink from "@/components/forms/ProductLink";
+import Customizer from "@/components/sections/Customizer";
+import Faqs from "@/components/sections/Faqs";
 import BulletList from "@/components/ui/BulletList";
 import { ButtonArrow, buttonClass } from "@/components/ui/ButtonStyles";
 import MagneticLink from "@/components/ui/MagneticLink";
 import Modal from "@/components/ui/Modal";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import {
-  ADD_ONS,
-  COLOR_SWATCHES,
-  FINISHING_OPTIONS,
-  MATERIALS,
-  PRINTING_OPTIONS,
-} from "@/data/customization";
 import { DIELINES } from "@/data/dielines";
 import { FAQS } from "@/data/faqs";
 import { PROCESS_STEPS, TRUST_FEATURES } from "@/data/features";
@@ -35,13 +28,11 @@ import { QUOTE_SECTION_HREF } from "@/lib/quote";
 import { usePointerTransform } from "@/lib/use-pointer-transform";
 import type {
   Dieline,
-  Faq,
   MailerFeature,
-  OptionCard,
   PanelTone,
   Product,
 } from "@/types";
-import styles from "./allCss/home.module.css";
+import styles from "./allCss/homeCss/home.module.css";
 
 /* ---------- Hero ---------- */
 
@@ -289,12 +280,12 @@ function ProductCard({ product }: { product: Product }) {
         <h3>{product.name}</h3>
         <BulletList items={product.highlights} />
         <div className={styles.productAction}>
-          <QuoteLink
-            subject={product.name}
+          <ProductLink
+            product={product.name}
             className={buttonClass({ size: "small" })}
           >
             Customize Now <ButtonArrow />
-          </QuoteLink>
+          </ProductLink>
         </div>
       </div>
     </article>
@@ -630,238 +621,6 @@ function DielineStudio() {
   );
 }
 
-/* ---------- Customizer ---------- */
-
-const MAX_THICKNESS_MM = 3;
-const SCALE_LABELS = ["Thin", "0.5", "1.0", "1.5", "2.0", "2.5", "3.0 mm · Fluted"];
-
-function MaterialPicker() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const material = MATERIALS[activeIndex];
-  const thicknessPercent = (material.thicknessMm / MAX_THICKNESS_MM) * 100;
-
-  return (
-    <>
-      <div className={styles.materialSamples}>
-        {MATERIALS.map(({ name, bestFor, image }, index) => (
-          <button
-            key={name}
-            type="button"
-            className={styles.materialSample}
-            aria-pressed={index === activeIndex}
-            onClick={() => setActiveIndex(index)}
-          >
-            <Image
-              src={image}
-              alt=""
-              fill
-              sizes="(max-width: 900px) 92vw, 440px"
-            />
-            <b>{name}</b>
-            <small>{bestFor}</small>
-          </button>
-        ))}
-      </div>
-
-      <div className={styles.materialDetails} aria-live="polite">
-        <div key={material.name} className={styles.materialSummary}>
-          <span className={styles.materialEyebrow}>
-            Sample {String(activeIndex + 1).padStart(2, "0")} · {material.bestFor}
-          </span>
-          <h3>{material.name}</h3>
-          <BulletList items={material.highlights} large />
-        </div>
-        <div>
-          <div className={styles.materialThicknessLabel}>
-            <span>Thickness</span>
-            <span>{material.thicknessLabel}</span>
-          </div>
-          <div className={styles.materialTrack}>
-            <div className={styles.materialFill} style={{ width: `${thicknessPercent}%` }} />
-          </div>
-          <div className={styles.materialScale} aria-hidden="true">
-            {SCALE_LABELS.map((label) => (
-              <span key={label}>{label}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
-
-function OptionGrid({ options }: { options: OptionCard[] }) {
-  return (
-    <div className={styles.customizerOptions}>
-      {options.map(({ title, description }) => (
-        <div key={title} className={styles.customizerOption}>
-          <h3>{title}</h3>
-          <p>{description}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ColorSwatches() {
-  return (
-    <ul className={styles.customizerSwatches}>
-      {COLOR_SWATCHES.map(({ name, note, background }) => (
-        <li key={name} className={styles.customizerSwatch}>
-          <div className={styles.customizerSwatchColor} style={{ background }} />
-          <b>{name}</b>
-          <small>{note}</small>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-const TABS = [
-  { id: "materials", label: "Materials", content: <MaterialPicker /> },
-  {
-    id: "printing",
-    label: "Printing",
-    content: <OptionGrid options={PRINTING_OPTIONS} />,
-  },
-  { id: "colors", label: "Colors", content: <ColorSwatches /> },
-  {
-    id: "finishing",
-    label: "Finishing Options",
-    content: <OptionGrid options={FINISHING_OPTIONS} />,
-  },
-  { id: "add-ons", label: "Add-Ons", content: <OptionGrid options={ADD_ONS} /> },
-];
-
-function Customizer() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-
-    const nextIndex = (activeIndex + step + TABS.length) % TABS.length;
-    setActiveIndex(nextIndex);
-    document.getElementById(`tab-${TABS[nextIndex].id}`)?.focus();
-  }
-
-  return (
-    <section className={classNames("section", styles.customizer)} id="customize">
-      <div className="container">
-        <Reveal>
-          <SectionHeading
-            centered
-            eyebrow="Make It Yours"
-            title="Design Your Personalized"
-            highlight="Candle Boxes Today"
-            lead="Follow our simple guide to selecting the best specifications for your candle packaging."
-          />
-        </Reveal>
-        <Reveal>
-          <div
-            className={styles.customizerTabs}
-            role="tablist"
-            aria-label="Packaging options"
-            onKeyDown={handleKeyDown}
-          >
-            {TABS.map(({ id, label }, index) => (
-              <button
-                key={id}
-                id={`tab-${id}`}
-                type="button"
-                role="tab"
-                className={styles.customizerTab}
-                aria-selected={index === activeIndex}
-                aria-controls={`panel-${id}`}
-                tabIndex={index === activeIndex ? 0 : -1}
-                onClick={() => setActiveIndex(index)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </Reveal>
-        {TABS.map(({ id, content }, index) => (
-          <div
-            key={id}
-            id={`panel-${id}`}
-            role="tabpanel"
-            className={styles.customizerPanel}
-            aria-labelledby={`tab-${id}`}
-            hidden={index !== activeIndex}
-          >
-            {content}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ---------- FAQs ---------- */
-
-interface FaqItemProps {
-  faq: Faq;
-  defaultOpen?: boolean;
-}
-
-function FaqItem({ faq, defaultOpen = false }: FaqItemProps) {
-  const [open, setOpen] = useState(defaultOpen);
-  const answerId = useId();
-
-  return (
-    <div className={classNames(styles.faqItem, open && styles.faqOpen)}>
-      <h3>
-        <button
-          type="button"
-          className={styles.faqQuestion}
-          aria-expanded={open}
-          aria-controls={answerId}
-          onClick={() => setOpen(!open)}
-        >
-          {faq.question}
-          <span className={styles.faqChevron} aria-hidden="true">
-            ▾
-          </span>
-        </button>
-      </h3>
-      <div id={answerId} className={styles.faqAnswer}>
-        <div>
-          <p>{faq.answer}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** The first row starts open to show how the list works. */
-const INITIALLY_OPEN = 2;
-
-function Faqs() {
-  return (
-    <section className="section section-flush-top" id="faq">
-      <div className="container">
-        <Reveal>
-          <SectionHeading
-            centered
-            eyebrow="Good Questions"
-            title="Frequently Asked Questions About"
-            highlight="Custom Candle Boxes"
-            lead="We've answered all the common questions you may have before ordering custom candle packaging."
-          />
-        </Reveal>
-        <div className={styles.faqGrid}>
-          {FAQS.map((faq, index) => (
-            <Reveal key={faq.question} delay={(index % 2) * 0.08}>
-              <FaqItem faq={faq} defaultOpen={index < INITIALLY_OPEN} />
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- Page ---------- */
 
 export default function HomePage() {
@@ -873,8 +632,24 @@ export default function HomePage() {
       <MailerBoxes />
       <Process />
       <DielineStudio />
-      <Customizer />
-      <Faqs />
+      <Customizer
+        id="customize"
+        heading={
+          <SectionHeading
+            centered
+            eyebrow="Make It Yours"
+            title="Design Your Personalized"
+            highlight="Candle Boxes Today"
+            lead="Follow our simple guide to selecting the best specifications for your candle packaging."
+          />
+        }
+      />
+      <Faqs
+        id="faq"
+        eyebrow="Good Questions"
+        highlight="Custom Candle Boxes"
+        items={FAQS}
+      />
     </main>
   );
 }

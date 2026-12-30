@@ -45,7 +45,7 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
     title: "Products",
     links: [
       { label: "Shipping Candle Boxes", href: "/#products" },
-      { label: "Pillar Candle Boxes", href: "/#products" },
+      { label: "Pillar Candle Boxes", href: "/products/pillar-candle-boxes" },
       { label: "Votive Candle Boxes", href: "/#products" },
       { label: "Two piece Candle Boxes", href: "/#products" },
     ],

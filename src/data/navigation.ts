@@ -13,6 +13,11 @@ export const PRODUCT_LINKS = [
   "Candle Dust Covers",
 ];
 
+/** Products that have their own page. The others open the quote form. */
+export const PRODUCT_PAGE_LINKS: Record<string, string | undefined> = {
+  "Pillar Candle Boxes": "/products/pillar-candle-boxes",
+};
+
 export const STATE_LINKS = [
   { state: "Georgia", label: "Custom Candle Boxes Georgia" },
   { state: "North Carolina", label: "Custom Candle Boxes North Carolina" },

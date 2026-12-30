@@ -14,9 +14,13 @@ import RobotAssistant from "@/components/ui/robot-assistant/RobotAssistant";
 import { PAGE_LINKS } from "@/data/navigation";
 import { SITE } from "@/data/site";
 import { classNames } from "@/lib/class-names";
-import { QUOTE_ROBOT_MESSAGE, QUOTE_SECTION_HREF } from "@/lib/quote";
+import {
+  QUOTE_ROBOT_MESSAGE,
+  QUOTE_SECTION_HREF,
+  scrollToQuoteForm,
+} from "@/lib/quote";
 import { useScrolledPast } from "@/lib/use-scrolled-past";
-import styles from "@/app/allCss/header.module.css";
+import styles from "@/app/allCss/template/header.module.css";
 
 const MOBILE_MENU_ID = "mobile-menu";
 
@@ -31,7 +35,7 @@ export default function Header() {
       <div className={classNames("container", styles.bar)}>
         <Link href="/#top" className={styles.logo}>
           <Image
-            src="/images/logo.png"
+            src="/images/home/candle.logo/logo.png"
             alt={`${SITE.name} home`}
             width={760}
             height={237}
@@ -69,6 +73,7 @@ export default function Header() {
             <MagneticLink
               href={QUOTE_SECTION_HREF}
               className={buttonClass({ size: "compact" })}
+              onClick={scrollToQuoteForm}
             >
               Get A Quote
             </MagneticLink>

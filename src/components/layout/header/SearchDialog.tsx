@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import QuoteLink from "@/components/forms/QuoteLink";
+import ProductLink from "@/components/forms/ProductLink";
 import Modal from "@/components/ui/Modal";
 import { PRODUCTS } from "@/data/products";
-import styles from "@/app/allCss/header.module.css";
+import styles from "@/app/allCss/template/header.module.css";
 
 function searchProducts(query: string) {
   const term = query.trim().toLowerCase();
@@ -39,15 +39,15 @@ function ProductSearch({ onSelect }: { onSelect: () => void }) {
       />
       <div className={styles.searchResults}>
         {results.map((product) => (
-          <QuoteLink
+          <ProductLink
             key={product.name}
-            subject={product.name}
+            product={product.name}
             className={styles.searchResult}
             onClick={onSelect}
           >
             {product.name}
             <small>{product.tag} →</small>
-          </QuoteLink>
+          </ProductLink>
         ))}
         {results.length === 0 && (
           <p className={styles.searchEmpty}>

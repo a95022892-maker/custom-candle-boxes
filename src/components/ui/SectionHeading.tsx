@@ -1,4 +1,4 @@
-import styles from "./SectionHeading.module.css";
+import styles from "@/app/allCss/template/section-heading.module.css";
 
 function Eyebrow({ children }: { children: string }) {
   return <span className={styles.eyebrow}>{children}</span>;

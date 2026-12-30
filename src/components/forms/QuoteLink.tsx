@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useQuote } from "@/components/forms/QuoteProvider";
-import { QUOTE_SECTION_HREF } from "@/lib/quote";
+import { QUOTE_SECTION_HREF, scrollToQuoteForm } from "@/lib/quote";
 
 interface QuoteLinkProps {
   /** What the visitor wants a quote for, e.g. "Pillar Candle Boxes". */
@@ -26,7 +26,8 @@ export default function QuoteLink({
     <Link
       href={QUOTE_SECTION_HREF}
       className={className}
-      onClick={() => {
+      onClick={(event) => {
+        scrollToQuoteForm(event);
         requestQuote(subject);
         onClick?.();
       }}

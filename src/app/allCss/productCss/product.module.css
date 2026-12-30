@@ -1,0 +1,169 @@
+/* Styles for the product pages. */
+
+.page {
+  --heading: #161c3a;
+
+  padding-top: 3rem;
+  background: #fff;
+}
+
+/* ---------- Breadcrumb ---------- */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 1.35rem 1rem;
+  border-radius: 25px;
+  background: #b4afc5;
+  color: #000;
+  font-size: 1.1rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.breadcrumb li + li::before {
+  content: ">";
+  margin-inline: 0.4rem;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Photos and quote form ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.8rem, 4.8vw, 3.75rem);
+  align-items: start;
+  margin-top: 3rem;
+}
+
+/* Lets the columns shrink below the width of their content */
+.intro > * {
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: 1.4rem;
+  color: var(--heading);
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  font-weight: 700;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  background: #ebe9ee;
+  overflow: hidden;
+}
+
+.photo img {
+  object-fit: cover;
+  animation: photoIn 0.35s ease;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 0.95rem;
+  margin-top: 1.25rem;
+}
+
+.thumbnail {
+  position: relative;
+  flex: 0 1 98px;
+  aspect-ratio: 1;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+
+.thumbnail:hover,
+.thumbnail[aria-pressed="true"] {
+  border-color: var(--coral);
+}
+
+.thumbnail img {
+  object-fit: cover;
+}
+
+@keyframes photoIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Customizer heading ---------- */
+
+.customizerHeading {
+  text-align: center;
+}
+
+.customizerHeading h2 {
+  color: var(--heading);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+}
+
+.customizerHeading p {
+  margin-top: 1.6rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ---------- Text ---------- */
+
+.content {
+  max-width: 1180px;
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.content section + section {
+  margin-top: 2.1rem;
+}
+
+.content h2 {
+  color: var(--heading);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.content p {
+  margin-top: 1.1rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.content h2 + p {
+  margin-top: 1.5rem;
+}
+
+.content p a {
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.content p a:hover {
+  text-decoration: underline;
+}
+
+.contentAction {
+  margin-top: 1.8rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: 1.5rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+  }
+}

@@ -1,10 +1,15 @@
 import Link from "next/link";
+import ProductLink from "@/components/forms/ProductLink";
 import QuoteLink from "@/components/forms/QuoteLink";
 import { buttonClass } from "@/components/ui/ButtonStyles";
 import { PAGE_LINKS, PRODUCT_LINKS, STATE_LINKS } from "@/data/navigation";
 import { classNames } from "@/lib/class-names";
-import { QUOTE_SECTION_HREF, stateQuoteSubject } from "@/lib/quote";
-import styles from "@/app/allCss/header.module.css";
+import {
+  QUOTE_SECTION_HREF,
+  scrollToQuoteForm,
+  stateQuoteSubject,
+} from "@/lib/quote";
+import styles from "@/app/allCss/template/header.module.css";
 
 interface MobileMenuProps {
   id: string;
@@ -23,14 +28,14 @@ export default function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
       <details className={styles.mobileGroup}>
         <summary>Products</summary>
         {PRODUCT_LINKS.map((product) => (
-          <QuoteLink
+          <ProductLink
             key={product}
-            subject={product}
+            product={product}
             className={styles.mobileLink}
             onClick={onNavigate}
           >
             {product}
-          </QuoteLink>
+          </ProductLink>
         ))}
         <Link
           href="/#products"
@@ -70,7 +75,10 @@ export default function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
         <Link
           href={QUOTE_SECTION_HREF}
           className={buttonClass({ fullWidth: true })}
-          onClick={onNavigate}
+          onClick={(event) => {
+            scrollToQuoteForm(event);
+            onNavigate();
+          }}
         >
           Get A Quote
         </Link>

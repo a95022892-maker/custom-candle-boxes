@@ -1,4 +1,4 @@
-import styles from "@/app/allCss/footer.module.css";
+import styles from "@/app/allCss/template/footer.module.css";
 
 export default function PaymentBadges() {
   return (

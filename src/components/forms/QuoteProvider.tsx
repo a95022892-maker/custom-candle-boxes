@@ -8,13 +8,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { QUOTE_NAME_FIELD_ID } from "@/lib/quote";
+import { findQuoteForm } from "@/lib/quote";
 
 const SCROLL_DURATION_MS = 800;
 
 interface QuoteContextValue {
   /** The product or style the visitor last asked about. */
   subject: string;
+  setSubject: (subject: string) => void;
+  /** Sets the subject and moves the cursor to the form. */
   requestQuote: (subject: string) => void;
 }
 
@@ -27,14 +29,14 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
     setSubject(nextSubject);
     // Wait for the smooth scroll to finish before moving focus to the form.
     setTimeout(() => {
-      document
-        .getElementById(QUOTE_NAME_FIELD_ID)
+      findQuoteForm()
+        ?.querySelector<HTMLInputElement>("[name=name]")
         ?.focus({ preventScroll: true });
     }, SCROLL_DURATION_MS);
   }, []);
 
   const value = useMemo(
-    () => ({ subject, requestQuote }),
+    () => ({ subject, setSubject, requestQuote }),
     [subject, requestQuote],
   );
 

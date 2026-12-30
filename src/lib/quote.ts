@@ -1,9 +1,32 @@
+import type { MouseEvent } from "react";
 import { SITE } from "@/data/site";
 
 export const QUOTE_SECTION_HREF = "/#quote";
 export const QUOTE_ROBOT_MESSAGE =
   "Fill out the form to get your desired box! 😊";
-export const QUOTE_NAME_FIELD_ID = "quote-name";
+
+/**
+ * Finds the quote form on the current page. Next.js can keep the previous page
+ * hidden in memory, so forms that are not visible are skipped.
+ */
+export function findQuoteForm() {
+  const forms = document.querySelectorAll<HTMLFormElement>("[data-quote-form]");
+  return [...forms].find((form) => form.checkVisibility());
+}
+
+/**
+ * For links to QUOTE_SECTION_HREF: pages with their own form scroll to it,
+ * and all other pages follow the link to the form on the home page.
+ */
+export function scrollToQuoteForm(event: MouseEvent) {
+  const opensNewTab = event.metaKey || event.ctrlKey || event.shiftKey;
+  if (opensNewTab || window.location.pathname === "/") return;
+
+  const form = findQuoteForm();
+  if (!form) return;
+  event.preventDefault();
+  form.scrollIntoView();
+}
 
 export function quoteMessage(subject: string) {
   return `Hi! I'd like a quote for ${subject}. `;

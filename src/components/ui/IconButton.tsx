@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import styles from "./IconButton.module.css";
+import styles from "@/app/allCss/template/icon-button.module.css";
 
 interface IconButtonProps extends Omit<ComponentProps<"button">, "className"> {
   "aria-label": string;

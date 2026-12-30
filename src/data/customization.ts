@@ -3,8 +3,9 @@ import type { ColorSwatch, Material, OptionCard } from "@/types";
 export const MATERIALS: Material[] = [
   {
     name: "Rigid Stock",
+    shortName: "Rigid",
     bestFor: "Luxury & Magnetic",
-    image: "/images/materials/rigid-stock.jpg",
+    image: "/images/home/materials/rigid-stock.jpg",
     thicknessMm: 2,
     thicknessLabel: "2.0 mm",
     highlights: [
@@ -16,7 +17,7 @@ export const MATERIALS: Material[] = [
   {
     name: "Cardboard",
     bestFor: "Retail Everyday",
-    image: "/images/materials/cardboard.jpg",
+    image: "/images/home/materials/cardboard.jpg",
     thicknessMm: 0.5,
     thicknessLabel: "0.5 mm",
     highlights: [
@@ -28,7 +29,7 @@ export const MATERIALS: Material[] = [
   {
     name: "Paperboard",
     bestFor: "Votive & Tealight",
-    image: "/images/materials/paperboard.jpg",
+    image: "/images/home/materials/paperboard.jpg",
     thicknessMm: 0.35,
     thicknessLabel: "0.35 mm",
     highlights: [
@@ -39,20 +40,22 @@ export const MATERIALS: Material[] = [
   },
   {
     name: "Kraft Paper",
+    shortName: "Kraft",
     bestFor: "Eco & Minimalist",
-    image: "/images/materials/kraft-paper.jpg",
+    image: "/images/home/materials/kraft-paper.jpg",
     thicknessMm: 0.4,
     thicknessLabel: "0.4 mm",
     highlights: [
       "Natural brown eco look",
-      "Pairs with minimalist branding",
       "Recyclable & biodegradable",
+      "Pairs with minimalist branding",
     ],
   },
   {
     name: "Corrugated Cardboard",
+    shortName: "Corrugated",
     bestFor: "Shipping & Protection",
-    image: "/images/materials/corrugated-cardboard.jpg",
+    image: "/images/home/materials/corrugated-cardboard.jpg",
     thicknessMm: 3,
     thicknessLabel: "3.0 mm · E-Flute",
     highlights: [

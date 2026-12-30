@@ -1,5 +1,5 @@
 import { ANNOUNCEMENTS } from "@/data/site";
-import styles from "./AnnouncementBar.module.css";
+import styles from "@/app/allCss/template/announcement-bar.module.css";
 
 /** Must be even: the animation loops after moving half of the track. */
 const REPEATS = 8;

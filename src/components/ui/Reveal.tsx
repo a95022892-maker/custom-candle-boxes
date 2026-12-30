@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { classNames } from "@/lib/class-names";
-import styles from "./Reveal.module.css";
+import styles from "@/app/allCss/template/reveal.module.css";
 
 interface RevealProps {
   children: ReactNode;

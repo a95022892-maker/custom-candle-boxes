@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 export interface NavLink {
   label: string;
@@ -25,6 +25,24 @@ export interface Product {
   highlights: string[];
 }
 
+export interface ProductPhoto {
+  src: string;
+  alt: string;
+}
+
+export interface ProductPage {
+  /** Last part of the address, e.g. "pillar-candle-boxes". */
+  slug: string;
+  /** Name shown in the breadcrumb and added to quote requests. */
+  name: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  photos: ProductPhoto[];
+  sections: { heading: string; paragraphs: ReactNode[] }[];
+  faqs: Faq[];
+}
+
 export interface MailerFeature {
   title: string;
   paragraphs: string[];
@@ -40,6 +58,8 @@ export interface BoxStyle {
 
 export interface Material {
   name: string;
+  /** Used where space is tight, such as the product page cards. */
+  shortName?: string;
   bestFor: string;
   image: string;
   thicknessMm: number;

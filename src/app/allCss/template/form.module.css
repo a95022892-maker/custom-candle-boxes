@@ -137,3 +137,66 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Product page version ---------- */
+
+.product {
+  padding: 1.6rem 1.75rem 1.4rem;
+  border-color: #e3e1ea;
+  border-radius: 20px;
+  box-shadow: 0 3px 5px rgb(22 28 58 / 28%);
+}
+
+.product .sizeRow,
+.product .specRow {
+  gap: 0.75rem;
+}
+
+/* The columns are narrow here, so the hints need the extra room */
+.product .sizeRow input,
+.product .sizeRow select {
+  padding-inline: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.product .sizeRow input {
+  appearance: textfield;
+}
+
+.product .specRow select {
+  padding-left: 0.7rem;
+  padding-right: 1.6rem;
+  background-position-x: right 0.65rem;
+  font-size: 0.86rem;
+}
+
+.product .sizeRow span {
+  letter-spacing: 0.1em;
+}
+
+.product .note {
+  margin-bottom: 0;
+}
+
+/* Three fields on the first row and two on the second */
+@media (min-width: 901px) and (max-width: 1250px) {
+  .product .sizeRow {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .product .sizeRow > * {
+    grid-column: span 2;
+  }
+
+  .product .sizeRow > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .product .specRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product .specRow > :last-child {
+    grid-column: 1 / -1;
+  }
+}

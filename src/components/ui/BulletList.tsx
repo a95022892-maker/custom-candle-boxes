@@ -1,5 +1,5 @@
 import { classNames } from "@/lib/class-names";
-import styles from "./BulletList.module.css";
+import styles from "@/app/allCss/template/bullet-list.module.css";
 
 interface BulletListProps {
   items: string[];

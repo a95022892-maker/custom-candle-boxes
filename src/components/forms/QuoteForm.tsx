@@ -1,17 +1,17 @@
 "use client";
 
-import type { ReactNode, SubmitEvent } from "react";
+import { type ReactNode, type SubmitEvent, useEffect } from "react";
 import { useQuote } from "@/components/forms/QuoteProvider";
 import { buttonClass } from "@/components/ui/ButtonStyles";
 import RobotAssistant from "@/components/ui/robot-assistant/RobotAssistant";
 import { MATERIALS } from "@/data/customization";
+import { classNames } from "@/lib/class-names";
 import {
-  QUOTE_NAME_FIELD_ID,
   QUOTE_ROBOT_MESSAGE,
   buildQuoteMailto,
   quoteMessage,
 } from "@/lib/quote";
-import styles from "@/app/allCss/form.module.css";
+import styles from "@/app/allCss/template/form.module.css";
 
 const UNITS = ["inches", "cm", "mm"];
 const PRINTING_METHODS = [
@@ -47,8 +47,23 @@ function Select({ name, placeholder, options }: SelectProps) {
   );
 }
 
-export default function QuoteForm() {
-  const { subject } = useQuote();
+interface QuoteFormProps {
+  variant?: "home" | "product";
+  /** Product to mention in the message until the visitor picks another. */
+  defaultSubject?: string;
+}
+
+export default function QuoteForm({
+  variant = "home",
+  defaultSubject = "",
+}: QuoteFormProps) {
+  const { subject: requestedSubject, setSubject } = useQuote();
+  const subject = requestedSubject || defaultSubject;
+
+  // Replaces a product the visitor asked about on an earlier page.
+  useEffect(() => {
+    if (defaultSubject) setSubject(defaultSubject);
+  }, [defaultSubject, setSubject]);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,7 +72,11 @@ export default function QuoteForm() {
 
   return (
     <form
-      className={styles.form}
+      className={classNames(
+        styles.form,
+        variant === "product" && styles.product,
+      )}
+      data-quote-form
       onSubmit={handleSubmit}
       aria-label="Get a custom packaging quote"
     >
@@ -111,7 +130,6 @@ export default function QuoteForm() {
       <div className={styles.contactRow}>
         <Field label="Name *">
           <input
-            id={QUOTE_NAME_FIELD_ID}
             name="name"
             type="text"
             autoComplete="name"
