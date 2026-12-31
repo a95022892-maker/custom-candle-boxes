@@ -125,7 +125,48 @@ function ColorSwatches() {
   );
 }
 
-const OPTION_TABS = [
+interface PhotoCard {
+  title: string;
+  text: string;
+  image?: string;
+  /** Fills the photo area when there is no image. */
+  background?: string;
+}
+
+/** Cards with a photo on top, used on the product pages. */
+function PhotoCards({ cards }: { cards: PhotoCard[] }) {
+  return (
+    <ul className={styles.photoCards}>
+      {cards.map(({ title, text, image, background }) => (
+        <li key={title} className={styles.photoCard}>
+          <div className={styles.photoCardImage} style={{ background }}>
+            {image && (
+              <Image
+                src={image}
+                alt={title}
+                fill
+                sizes="(max-width: 560px) 92vw, (max-width: 1020px) 46vw, 490px"
+              />
+            )}
+          </div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function toPhotoCards(options: OptionCard[]): PhotoCard[] {
+  return options.map(({ title, description, image }) => ({
+    title,
+    text: description,
+    image,
+  }));
+}
+
+const HOME_TABS = [
+  { id: "materials", label: "Materials", content: <MaterialPicker /> },
   {
     id: "printing",
     label: "Printing",
@@ -138,6 +179,39 @@ const OPTION_TABS = [
     content: <OptionGrid options={FINISHING_OPTIONS} />,
   },
   { id: "add-ons", label: "Add-Ons", content: <OptionGrid options={ADD_ONS} /> },
+];
+
+const PRODUCT_TABS = [
+  { id: "materials", label: "Materials", content: <MaterialCards /> },
+  {
+    id: "printing",
+    label: "Printing",
+    content: <PhotoCards cards={toPhotoCards(PRINTING_OPTIONS)} />,
+  },
+  {
+    id: "colors",
+    label: "Colors",
+    content: (
+      <PhotoCards
+        cards={COLOR_SWATCHES.map(({ name, note, image, background }) => ({
+          title: name,
+          text: note,
+          image,
+          background,
+        }))}
+      />
+    ),
+  },
+  {
+    id: "finishing",
+    label: "Finishing Options",
+    content: <PhotoCards cards={toPhotoCards(FINISHING_OPTIONS)} />,
+  },
+  {
+    id: "add-ons",
+    label: "Add-Ons",
+    content: <PhotoCards cards={toPhotoCards(ADD_ONS)} />,
+  },
 ];
 
 interface CustomizerProps {
@@ -154,14 +228,7 @@ export default function Customizer({
   const isProduct = variant === "product";
   // Unique per copy, because Next.js can keep two pages in memory at once.
   const uid = useId();
-  const tabs = [
-    {
-      id: "materials",
-      label: "Materials",
-      content: isProduct ? <MaterialCards /> : <MaterialPicker />,
-    },
-    ...OPTION_TABS,
-  ];
+  const tabs = isProduct ? PRODUCT_TABS : HOME_TABS;
   const [activeIndex, setActiveIndex] = useState(0);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {

@@ -72,6 +72,8 @@ export interface Material {
 
 export interface OptionCard {
   title: string;
+  /** Shown on the product pages. */
+  image: string;
   description: string;
 }
 
@@ -79,6 +81,8 @@ export interface ColorSwatch {
   name: string;
   note: string;
   background: string;
+  /** Shown on the product pages instead of the background. */
+  image?: string;
 }
 
 export interface Faq {
