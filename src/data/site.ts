@@ -2,6 +2,7 @@ import type { NavLink } from "@/types";
 
 export const SITE = {
   name: "Custom Candle Boxes",
+  url: "https://customcandleboxes.co",
   email: "sales@customcandleboxes.co",
   address: "94 Monroe St #2, Douglas, MA 01516, USA",
   hours: "Monday – Friday: 8:00 am – 7:00pm",
@@ -44,10 +45,10 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   {
     title: "Products",
     links: [
-      { label: "Shipping Candle Boxes", href: "/#products" },
+      { label: "Shipping Candle Boxes", href: "/products/candle-shipping-boxes" },
       { label: "Pillar Candle Boxes", href: "/products/pillar-candle-boxes" },
       { label: "Votive Candle Boxes", href: "/#products" },
-      { label: "Two piece Candle Boxes", href: "/#products" },
+      { label: "Two piece Candle Boxes", href: "/products/two-piece-candle-boxes" },
     ],
   },
 ];

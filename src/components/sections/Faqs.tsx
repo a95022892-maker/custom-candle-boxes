@@ -34,7 +34,9 @@ function FaqItem({ faq, defaultOpen = false }: FaqItemProps) {
       </h3>
       <div id={answerId} className={styles.faqAnswer}>
         <div>
-          <p>{faq.answer}</p>
+          <div className={styles.faqText}>
+            {typeof faq.answer === "string" ? <p>{faq.answer}</p> : faq.answer}
+          </div>
         </div>
       </div>
     </div>

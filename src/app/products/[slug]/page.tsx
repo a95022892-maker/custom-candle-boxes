@@ -7,6 +7,7 @@ import ProductContent from "@/components/sections/product/ProductContent";
 import ProductGallery from "@/components/sections/product/ProductGallery";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { PRODUCT_PAGES, findProductPage } from "@/data/product-pages";
+import { SITE } from "@/data/site";
 import { classNames } from "@/lib/class-names";
 import styles from "@/app/allCss/productCss/product.module.css";
 
@@ -21,7 +22,23 @@ export async function generateMetadata({
   const product = findProductPage((await params).slug);
   if (!product) return {};
 
-  return { title: product.metaTitle, description: product.metaDescription };
+  const title = product.metaTitle;
+  const description = product.metaDescription;
+  // The first gallery photo is the picture shown when the link is shared.
+  const [{ src, alt }] = product.photos;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      siteName: SITE.name,
+      type: "website",
+      url: `/products/${product.slug}`,
+      images: [{ url: src, alt }],
+    },
+  };
 }
 
 export default async function ProductPage({

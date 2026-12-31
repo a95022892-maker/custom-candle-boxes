@@ -16,6 +16,8 @@ export const PRODUCT_LINKS = [
 /** Products that have their own page. The others open the quote form. */
 export const PRODUCT_PAGE_LINKS: Record<string, string | undefined> = {
   "Pillar Candle Boxes": "/products/pillar-candle-boxes",
+  "Two Piece Candle Boxes": "/products/two-piece-candle-boxes",
+  "Candle Shipping Boxes": "/products/candle-shipping-boxes",
 };
 
 export const STATE_LINKS = [

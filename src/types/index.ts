@@ -1,4 +1,7 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType, ReactElement } from "react";
+
+/** Plain text is shown as a paragraph. Use elements for links and lists. */
+export type RichText = string | ReactElement;
 
 export interface NavLink {
   label: string;
@@ -39,7 +42,7 @@ export interface ProductPage {
   metaTitle: string;
   metaDescription: string;
   photos: ProductPhoto[];
-  sections: { heading: string; paragraphs: ReactNode[] }[];
+  sections: { heading: string; content: RichText[] }[];
   faqs: Faq[];
 }
 
@@ -80,7 +83,7 @@ export interface ColorSwatch {
 
 export interface Faq {
   question: string;
-  answer: string;
+  answer: RichText;
 }
 
 export type PanelTone = "default" | "front" | "lid" | "window";
