@@ -47,6 +47,9 @@ export function stateQuoteSubject(state: string) {
 /** Turns the submitted quote form into a pre-filled email to the sales team. */
 export function buildQuoteMailto(form: FormData) {
   const text = (field: string) => String(form.get(field) ?? "").trim();
+  const product = [text("product"), text("customProduct")]
+    .filter(Boolean)
+    .join(" / ");
   const artwork = form.get("artwork");
   const artworkName = artwork instanceof File ? artwork.name : "";
 
@@ -54,7 +57,7 @@ export function buildQuoteMailto(form: FormData) {
     "Hi! I'd like a quote for custom candle boxes.",
     "",
     // Only the quote page asks for the product.
-    ...(text("product") ? [`Product: ${text("product")}`] : []),
+    ...(product ? [`Product: ${product}`] : []),
     `Size: ${text("length")} x ${text("width")} x ${text("height")} ${text("unit")}`,
     `Quantity: ${text("quantity")}`,
     `Material: ${text("material")}`,

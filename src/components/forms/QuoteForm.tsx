@@ -103,13 +103,20 @@ export default function QuoteForm({
 
       {onQuotePage && (
         <div className={styles.productRow}>
-          <Field label="Product">
+          <Field label="Select a Product">
             <Select
               key={selectedProduct}
               name="product"
               placeholder="Select / Not sure"
               options={PRODUCT_LINKS}
               defaultValue={selectedProduct}
+            />
+          </Field>
+          <Field label="Or Write Your Own">
+            <input
+              name="customProduct"
+              type="text"
+              placeholder="e.g. Candle Gift Set Box"
             />
           </Field>
         </div>
