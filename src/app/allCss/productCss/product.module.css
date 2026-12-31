@@ -128,7 +128,7 @@
   text-decoration: underline;
 }
 
-.content ul {
+.content :is(ul, ol) {
   display: grid;
   gap: 0.7rem;
   margin-top: 1.1rem;

@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, type SubmitEvent, useEffect } from "react";
+import { type SubmitEvent, useEffect } from "react";
+import Field from "@/components/forms/Field";
 import { useQuote } from "@/components/forms/QuoteProvider";
 import { buttonClass } from "@/components/ui/ButtonStyles";
 import RobotAssistant from "@/components/ui/robot-assistant/RobotAssistant";
@@ -21,15 +22,6 @@ const PRINTING_METHODS = [
   "CMYK Full Colour",
   "Pantone (PMS)",
 ];
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className={styles.field}>
-      <span>{label}</span>
-      {children}
-    </label>
-  );
-}
 
 interface SelectProps {
   name: string;

@@ -71,7 +71,7 @@ function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
             </QuoteLink>
           ))}
         </div>
-        <div>
+        <div className={styles.megaLinkGrid}>
           <span className={styles.megaHeading}>Shop Products</span>
           {PRODUCT_LINKS.map((product) => (
             <ProductLink
@@ -110,7 +110,7 @@ function StatesPanel({ onNavigate }: { onNavigate: () => void }) {
   return (
     <>
       <div className={classNames(styles.megaColumns, styles.megaStateColumns)}>
-        <div className={styles.megaStateLinks}>
+        <div className={styles.megaLinkGrid}>
           <span className={styles.megaHeading}>Shipping to your state</span>
           {STATE_LINKS.map(({ state, label }) => (
             <QuoteLink

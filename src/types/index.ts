@@ -1,4 +1,4 @@
-import type { ComponentType, ReactElement } from "react";
+import type { ComponentType, ReactElement, ReactNode } from "react";
 
 /** Plain text is shown as a paragraph. Use elements for links and lists. */
 export type RichText = string | ReactElement;
@@ -84,6 +84,20 @@ export interface ColorSwatch {
 export interface Faq {
   question: string;
   answer: RichText;
+}
+
+export interface FaqTopic {
+  /** Used in links, e.g. /faq#shipping. */
+  id: string;
+  title: string;
+  faqs: Faq[];
+}
+
+export interface PolicySection {
+  /** Used in links, e.g. /shipping-policy#order-processing. */
+  id: string;
+  title: string;
+  content: ReactNode;
 }
 
 export type PanelTone = "default" | "front" | "lid" | "window";

@@ -1,0 +1,95 @@
+/* Styles for the FAQ page. The question design is in template/faq.module.css. */
+
+.page {
+  padding-block: 3rem clamp(56px, 8vw, 104px);
+  background: linear-gradient(var(--lavender-light), var(--cream) 42rem);
+}
+
+.heading {
+  margin-top: 2.6rem;
+  text-align: center;
+}
+
+.heading h1 {
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+}
+
+.heading p {
+  max-width: 76ch;
+  margin: 1rem auto 0;
+  color: var(--body-text);
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+/* ---------- Questions ---------- */
+
+.topics {
+  display: grid;
+  gap: 2.8rem;
+}
+
+.topics section {
+  scroll-margin-top: 1.5rem;
+}
+
+.topics h2 {
+  color: var(--green);
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+}
+
+.questions {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+/* ---------- Contact card ---------- */
+
+.contact {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: 2.4rem 1.5rem;
+  border-radius: 26px;
+  background: var(--green);
+  color: #fff;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.contact p {
+  margin: 0.9rem 0 1.5rem;
+  color: var(--cream-text);
+  line-height: 1.6;
+}
+
+.contact p a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: 1.5rem;
+  }
+
+  .heading {
+    margin-top: 2rem;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+}

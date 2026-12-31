@@ -1,22 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import PaymentBadges from "@/components/layout/footer/PaymentBadges";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  XIcon,
-} from "@/components/ui/Icons";
-import { FOOTER_COLUMNS, SITE, SOCIAL_LINKS } from "@/data/site";
+import SocialLinks from "@/components/ui/SocialLinks";
+import { FOOTER_COLUMNS, SITE } from "@/data/site";
 import { classNames } from "@/lib/class-names";
 import styles from "@/app/allCss/template/footer.module.css";
-
-const SOCIALS = [
-  { label: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FacebookIcon },
-  { label: "X", href: SOCIAL_LINKS.x, Icon: XIcon },
-  { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
-  { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: LinkedInIcon },
-];
 
 export default function Footer() {
   return (
@@ -58,13 +46,7 @@ export default function Footer() {
             <a className={styles.email} href={`mailto:${SITE.email}`}>
               {SITE.email}
             </a>
-            <div className={styles.socials}>
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <a key={label} href={href} aria-label={label}>
-                  <Icon />
-                </a>
-              ))}
-            </div>
+            <SocialLinks className={styles.socials} />
           </div>
         </div>
 

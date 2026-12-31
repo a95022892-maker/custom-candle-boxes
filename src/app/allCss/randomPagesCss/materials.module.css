@@ -1,0 +1,162 @@
+/* Styles for the Materials page. */
+
+.page {
+  padding-block: 3rem clamp(56px, 8vw, 104px);
+  background: linear-gradient(var(--lavender-light), var(--cream) 42rem);
+}
+
+/* ---------- Banner ---------- */
+
+.hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  margin-top: 2rem;
+  border-radius: 26px;
+  /* Same colour as the photo's background */
+  background: #c0b8d5;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+  object-position: right center;
+}
+
+.heroCopy {
+  position: relative;
+  width: 56%;
+  padding: 3rem;
+}
+
+.heroCopy h1 {
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+}
+
+.heroCopy p {
+  margin: 1rem 0 1.8rem;
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+/* ---------- Options ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.groups {
+  display: grid;
+  gap: 3.2rem;
+}
+
+.groups section {
+  scroll-margin-top: 1.5rem;
+}
+
+.groups h2 {
+  color: var(--green);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.2rem;
+  list-style: none;
+}
+
+/* Three cards in the first row, then two in a row, so no row has a gap */
+.card {
+  grid-column: span 2;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.card:nth-child(n + 4),
+.card:first-child:nth-last-child(2),
+.card:first-child:nth-last-child(2) + .card {
+  grid-column: span 3;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.cardCopy {
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.cardCopy h3 {
+  font-size: 1.2rem;
+}
+
+.cardCopy p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: 1.5rem;
+  }
+
+  /* The photo sits above the text */
+  .hero {
+    min-height: 0;
+    display: block;
+    margin-top: 1.5rem;
+  }
+
+  .heroPhoto {
+    position: relative;
+    aspect-ratio: 16 / 10;
+  }
+
+  .heroCopy {
+    width: auto;
+    padding: 1.6rem 1.5rem 2rem;
+    text-align: center;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .cards .card {
+    grid-column: span 3;
+  }
+
+  /* An odd last card fills its row */
+  .cards .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .cards .card {
+    grid-column: 1 / -1;
+  }
+}

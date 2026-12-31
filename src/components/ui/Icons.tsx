@@ -105,6 +105,24 @@ export function GlobeIcon({ size }: IconProps) {
   );
 }
 
+export function PinIcon({ size }: IconProps) {
+  return (
+    <StrokeIcon size={size}>
+      <path d="M12 21.5s7-6.4 7-11.7a7 7 0 1 0-14 0c0 5.3 7 11.7 7 11.7Z" />
+      <circle cx="12" cy="9.8" r="2.5" />
+    </StrokeIcon>
+  );
+}
+
+export function MailIcon({ size }: IconProps) {
+  return (
+    <StrokeIcon size={size}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </StrokeIcon>
+  );
+}
+
 export function DocumentIcon({ size }: IconProps) {
   return (
     <StrokeIcon size={size}>

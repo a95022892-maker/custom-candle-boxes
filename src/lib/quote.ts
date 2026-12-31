@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { SITE } from "@/data/site";
+import { buildMailto } from "@/lib/mailto";
 
 export const QUOTE_PAGE_HREF = "/get-a-quote";
 export const QUOTE_ROBOT_MESSAGE =
@@ -73,7 +73,5 @@ export function buildQuoteMailto(form: FormData) {
     `Message: ${text("message")}`,
   ];
 
-  const subject = encodeURIComponent("Quote Request — Custom Candle Boxes");
-  const body = encodeURIComponent(lines.join("\r\n"));
-  return `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+  return buildMailto("Quote Request — Custom Candle Boxes", lines);
 }

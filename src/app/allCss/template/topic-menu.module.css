@@ -1,0 +1,49 @@
+/* Links to the parts of a long page, used on the FAQ and policy pages. */
+
+.menu {
+  position: sticky;
+  top: 100px;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.menu a {
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: 0.25s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: var(--coral);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  /* One row that scrolls sideways, like the product page tabs */
+  .menu {
+    position: static;
+    display: flex;
+    gap: 0.6rem;
+    margin-inline: -4vw;
+    padding: 0.25rem 4vw;
+    border: none;
+    background: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .menu a {
+    flex: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    white-space: nowrap;
+  }
+}

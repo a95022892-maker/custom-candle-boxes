@@ -1,0 +1,74 @@
+/* Styles for the page shown after a form is sent. */
+
+.page {
+  padding-block: clamp(1.5rem, 5vw, 4rem) clamp(56px, 8vw, 104px);
+  background: linear-gradient(var(--lavender-light), var(--cream) 42rem);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.4rem, 4vw, 3.2rem);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: #fff;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.copy h1 {
+  color: var(--green);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.copy p {
+  margin: 1.1rem 0 1.8rem;
+  color: var(--body-text);
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.6;
+}
+
+.email {
+  display: block;
+  margin-top: 1.8rem;
+  color: var(--coral);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  text-decoration: underline;
+}
+
+.socials {
+  display: flex;
+  gap: 1.1rem;
+  margin-top: 1rem;
+}
+
+.socials a {
+  transition: color 0.2s;
+}
+
+.socials a:hover {
+  color: var(--coral);
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copy {
+    text-align: center;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+}

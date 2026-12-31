@@ -1,0 +1,107 @@
+/* Styles for the policy pages, such as shipping and terms. */
+
+.page {
+  padding-block: 3rem clamp(56px, 8vw, 104px);
+  background: linear-gradient(var(--lavender-light), var(--cream) 42rem);
+}
+
+.heading {
+  margin-top: 2.6rem;
+  text-align: center;
+}
+
+.heading h1 {
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+}
+
+.heading p {
+  max-width: 62ch;
+  margin: 1rem auto 0;
+  color: var(--body-text);
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+
+.heading a,
+.document a {
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.heading a:hover,
+.document a:hover {
+  text-decoration: underline;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.document {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: #fff;
+}
+
+.document section {
+  scroll-margin-top: 1.5rem;
+}
+
+.document section + section {
+  margin-top: 2.2rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.document h2 {
+  color: var(--green);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+.document h3 {
+  margin-top: 1.6rem;
+  font-size: 1.12rem;
+}
+
+.document p,
+.document ul {
+  margin-top: 0.9rem;
+  color: var(--body-text);
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.document h3 + p {
+  margin-top: 0.5rem;
+}
+
+.document ul {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.3rem;
+}
+
+.document li::marker {
+  color: var(--coral);
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: 1.5rem;
+  }
+
+  .heading {
+    margin-top: 2rem;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    margin-top: 2rem;
+  }
+}

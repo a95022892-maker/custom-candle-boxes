@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/products/[slug]">): Promise<Metadata> {
+}: PageProps<"/product/[slug]">): Promise<Metadata> {
   const product = findProductPage((await params).slug);
   if (!product) return {};
 
@@ -35,7 +35,7 @@ export async function generateMetadata({
       description,
       siteName: SITE.name,
       type: "website",
-      url: `/products/${product.slug}`,
+      url: `/product/${product.slug}`,
       images: [{ url: src, alt }],
     },
   };
@@ -43,7 +43,7 @@ export async function generateMetadata({
 
 export default async function ProductPage({
   params,
-}: PageProps<"/products/[slug]">) {
+}: PageProps<"/product/[slug]">) {
   const product = findProductPage((await params).slug);
   if (!product) notFound();
 
