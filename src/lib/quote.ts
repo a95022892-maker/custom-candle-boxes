@@ -1,7 +1,7 @@
 import type { MouseEvent } from "react";
 import { SITE } from "@/data/site";
 
-export const QUOTE_SECTION_HREF = "/#quote";
+export const QUOTE_PAGE_HREF = "/get-a-quote";
 export const QUOTE_ROBOT_MESSAGE =
   "Fill out the form to get your desired box! 😊";
 
@@ -15,17 +15,25 @@ export function findQuoteForm() {
 }
 
 /**
- * For links to QUOTE_SECTION_HREF: pages with their own form scroll to it,
- * and all other pages follow the link to the form on the home page.
+ * For links to QUOTE_PAGE_HREF about one product: pages with their own form
+ * scroll to it, and all other pages follow the link to the quote page.
  */
 export function scrollToQuoteForm(event: MouseEvent) {
   const opensNewTab = event.metaKey || event.ctrlKey || event.shiftKey;
-  if (opensNewTab || window.location.pathname === "/") return;
+  if (opensNewTab) return;
 
   const form = findQuoteForm();
   if (!form) return;
   event.preventDefault();
   form.scrollIntoView();
+}
+
+/**
+ * For general "Get a Quote" buttons: they always open the quote page, and
+ * scroll to the form when the visitor is already there.
+ */
+export function openQuotePage(event: MouseEvent) {
+  if (window.location.pathname === QUOTE_PAGE_HREF) scrollToQuoteForm(event);
 }
 
 export function quoteMessage(subject: string) {
@@ -45,6 +53,8 @@ export function buildQuoteMailto(form: FormData) {
   const lines = [
     "Hi! I'd like a quote for custom candle boxes.",
     "",
+    // Only the quote page asks for the product.
+    ...(text("product") ? [`Product: ${text("product")}`] : []),
     `Size: ${text("length")} x ${text("width")} x ${text("height")} ${text("unit")}`,
     `Quantity: ${text("quantity")}`,
     `Material: ${text("material")}`,

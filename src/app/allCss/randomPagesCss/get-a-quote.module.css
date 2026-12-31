@@ -1,0 +1,148 @@
+/* Styles for the "Get a Quote" page. */
+
+.page {
+  padding-top: 3rem;
+  background: linear-gradient(var(--lavender-light), var(--cream) 42rem);
+}
+
+.heading {
+  margin-top: 2.6rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  margin-block: 2.4rem clamp(56px, 8vw, 104px);
+}
+
+/* ---------- Cards beside the form ---------- */
+
+.sidebar {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.6rem 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  line-height: 1.6;
+}
+
+.card h2 {
+  margin-bottom: 1.1rem;
+  color: var(--green);
+  font-size: 1.3rem;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.stepsCard {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.stepsCard h2 {
+  color: #fff;
+}
+
+.stepsCard p {
+  color: var(--cream-text);
+}
+
+.steps {
+  display: grid;
+  gap: 1.15rem;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 3.1rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.1rem;
+  left: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.steps h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.features {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 600;
+}
+
+.featureIcon {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--peach);
+  color: var(--coral);
+}
+
+.email {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--coral);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+  .page {
+    padding-top: 1.5rem;
+  }
+
+  .heading {
+    margin-top: 2rem;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .columns > form {
+    padding-inline: 1.25rem;
+  }
+}

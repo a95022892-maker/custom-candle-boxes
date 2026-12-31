@@ -368,11 +368,21 @@
 }
 
 @media (max-width: 820px) {
+  /* One row that scrolls sideways, reaching both edges of the screen */
   .productVariant .customizerTabs {
+    flex-wrap: nowrap;
+    justify-content: safe center;
     gap: 0.4rem;
+    margin-inline: -4vw;
+    padding: 0.25rem 4vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
 
   .productVariant .customizerTab {
+    flex: none;
     padding-inline: 1.1rem;
+    white-space: nowrap;
   }
 }

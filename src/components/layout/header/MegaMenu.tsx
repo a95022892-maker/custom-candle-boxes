@@ -12,8 +12,8 @@ import {
 } from "@/data/navigation";
 import { classNames } from "@/lib/class-names";
 import {
-  QUOTE_SECTION_HREF,
-  scrollToQuoteForm,
+  QUOTE_PAGE_HREF,
+  openQuotePage,
   stateQuoteSubject,
 } from "@/lib/quote";
 import styles from "@/app/allCss/template/header.module.css";
@@ -124,14 +124,14 @@ function StatesPanel({ onNavigate }: { onNavigate: () => void }) {
           ))}
         </div>
         <Feature
-          href={QUOTE_SECTION_HREF}
+          href={QUOTE_PAGE_HREF}
           image="/images/home/box-styles/mailer-open.jpg"
           alt="Mailer candle box open with candle inside"
           title="Free shipping, every state"
           text="Mailer boxes built for glass jars & scent"
           action="Get a free quote"
           onClick={(event) => {
-            scrollToQuoteForm(event);
+            openQuotePage(event);
             onNavigate();
           }}
         />

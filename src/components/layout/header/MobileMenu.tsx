@@ -5,8 +5,8 @@ import { buttonClass } from "@/components/ui/ButtonStyles";
 import { PAGE_LINKS, PRODUCT_LINKS, STATE_LINKS } from "@/data/navigation";
 import { classNames } from "@/lib/class-names";
 import {
-  QUOTE_SECTION_HREF,
-  scrollToQuoteForm,
+  QUOTE_PAGE_HREF,
+  openQuotePage,
   stateQuoteSubject,
 } from "@/lib/quote";
 import styles from "@/app/allCss/template/header.module.css";
@@ -73,10 +73,10 @@ export default function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
 
       <div className={styles.mobileCta}>
         <Link
-          href={QUOTE_SECTION_HREF}
+          href={QUOTE_PAGE_HREF}
           className={buttonClass({ fullWidth: true })}
           onClick={(event) => {
-            scrollToQuoteForm(event);
+            openQuotePage(event);
             onNavigate();
           }}
         >

@@ -5,8 +5,8 @@ import { buttonClass } from "@/components/ui/ButtonStyles";
 import RobotAssistant from "@/components/ui/robot-assistant/RobotAssistant";
 import {
   QUOTE_ROBOT_MESSAGE,
-  QUOTE_SECTION_HREF,
-  scrollToQuoteForm,
+  QUOTE_PAGE_HREF,
+  openQuotePage,
 } from "@/lib/quote";
 import { useScrolledPast } from "@/lib/use-scrolled-past";
 import styles from "@/app/allCss/template/floating-actions.module.css";
@@ -19,9 +19,9 @@ export default function FloatingActions() {
       <div className={styles.quote}>
         <RobotAssistant size="small" message={QUOTE_ROBOT_MESSAGE}>
           <Link
-            href={QUOTE_SECTION_HREF}
+            href={QUOTE_PAGE_HREF}
             className={buttonClass()}
-            onClick={scrollToQuoteForm}
+            onClick={openQuotePage}
           >
             <span aria-hidden="true">🕯️</span> Get a Quote
           </Link>

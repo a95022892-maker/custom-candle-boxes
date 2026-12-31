@@ -11,6 +11,8 @@ interface SectionHeadingProps {
   highlight: string;
   lead?: string;
   centered?: boolean;
+  /** Use "h1" for the main title of a page. */
+  as?: "h1" | "h2";
 }
 
 export default function SectionHeading({
@@ -19,13 +21,14 @@ export default function SectionHeading({
   highlight,
   lead,
   centered = false,
+  as: Heading = "h2",
 }: SectionHeadingProps) {
   return (
     <div className={centered ? styles.centered : undefined}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className={styles.title}>
+      <Heading className={styles.title}>
         {title} <span className={styles.highlight}>{highlight}</span>
-      </h2>
+      </Heading>
       {lead && <p className={styles.lead}>{lead}</p>}
     </div>
   );

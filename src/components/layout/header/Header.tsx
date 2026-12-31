@@ -16,8 +16,8 @@ import { SITE } from "@/data/site";
 import { classNames } from "@/lib/class-names";
 import {
   QUOTE_ROBOT_MESSAGE,
-  QUOTE_SECTION_HREF,
-  scrollToQuoteForm,
+  QUOTE_PAGE_HREF,
+  openQuotePage,
 } from "@/lib/quote";
 import { useScrolledPast } from "@/lib/use-scrolled-past";
 import styles from "@/app/allCss/template/header.module.css";
@@ -71,9 +71,9 @@ export default function Header() {
             message={QUOTE_ROBOT_MESSAGE}
           >
             <MagneticLink
-              href={QUOTE_SECTION_HREF}
+              href={QUOTE_PAGE_HREF}
               className={buttonClass({ size: "compact" })}
-              onClick={scrollToQuoteForm}
+              onClick={openQuotePage}
             >
               Get A Quote
             </MagneticLink>

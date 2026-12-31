@@ -201,7 +201,15 @@ export default function Customizer({
                 aria-selected={index === activeIndex}
                 aria-controls={`${uid}panel-${id}`}
                 tabIndex={index === activeIndex ? 0 : -1}
-                onClick={() => setActiveIndex(index)}
+                onClick={(event) => {
+                  setActiveIndex(index);
+                  // On phones the tabs scroll sideways, so centre the chosen one.
+                  event.currentTarget.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest",
+                    inline: "center",
+                  });
+                }}
               >
                 {label}
               </button>

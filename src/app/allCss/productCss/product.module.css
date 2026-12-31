@@ -7,30 +7,6 @@
   background: #fff;
 }
 
-/* ---------- Breadcrumb ---------- */
-
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding: 1.35rem 1rem;
-  border-radius: 25px;
-  background: #b4afc5;
-  color: #000;
-  font-size: 1.1rem;
-  font-weight: 600;
-  list-style: none;
-}
-
-.breadcrumb li + li::before {
-  content: ">";
-  margin-inline: 0.4rem;
-}
-
-.breadcrumb a:hover {
-  text-decoration: underline;
-}
-
 /* ---------- Photos and quote form ---------- */
 
 .intro {

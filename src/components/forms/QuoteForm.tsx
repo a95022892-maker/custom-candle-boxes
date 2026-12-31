@@ -5,6 +5,7 @@ import { useQuote } from "@/components/forms/QuoteProvider";
 import { buttonClass } from "@/components/ui/ButtonStyles";
 import RobotAssistant from "@/components/ui/robot-assistant/RobotAssistant";
 import { MATERIALS } from "@/data/customization";
+import { PRODUCT_LINKS } from "@/data/navigation";
 import { classNames } from "@/lib/class-names";
 import {
   QUOTE_ROBOT_MESSAGE,
@@ -34,11 +35,12 @@ interface SelectProps {
   name: string;
   placeholder: string;
   options: string[];
+  defaultValue?: string;
 }
 
-function Select({ name, placeholder, options }: SelectProps) {
+function Select({ name, placeholder, options, defaultValue }: SelectProps) {
   return (
-    <select name={name}>
+    <select name={name} defaultValue={defaultValue}>
       <option value="">{placeholder}</option>
       {options.map((option) => (
         <option key={option}>{option}</option>
@@ -48,7 +50,8 @@ function Select({ name, placeholder, options }: SelectProps) {
 }
 
 interface QuoteFormProps {
-  variant?: "home" | "product";
+  /** The "page" version also asks which product the visitor wants. */
+  variant?: "home" | "product" | "page";
   /** Product to mention in the message until the visitor picks another. */
   defaultSubject?: string;
 }
@@ -59,6 +62,10 @@ export default function QuoteForm({
 }: QuoteFormProps) {
   const { subject: requestedSubject, setSubject } = useQuote();
   const subject = requestedSubject || defaultSubject;
+  const onQuotePage = variant === "page";
+  // The quote page selects a known product instead of naming it in the message.
+  const selectedProduct =
+    onQuotePage && PRODUCT_LINKS.includes(subject) ? subject : "";
 
   // Replaces a product the visitor asked about on an earlier page.
   useEffect(() => {
@@ -75,18 +82,38 @@ export default function QuoteForm({
       className={classNames(
         styles.form,
         variant === "product" && styles.product,
+        onQuotePage && styles.page,
       )}
       data-quote-form
       onSubmit={handleSubmit}
       aria-label="Get a custom packaging quote"
     >
       <div className={styles.header}>
-        <h2>Get a Custom Packaging Quote</h2>
+        <h2>
+          {onQuotePage
+            ? "Tell Us About Your Boxes"
+            : "Get a Custom Packaging Quote"}
+        </h2>
         <p>
-          Takes about 1 minute. Share the basics and we&apos;ll send a free
-          custom quote within 24 hours. No payment required.
+          {onQuotePage
+            ? "Only your name and email are required. Leave anything you're not sure about blank."
+            : "Takes about 1 minute. Share the basics and we'll send a free custom quote within 24 hours. No payment required."}
         </p>
       </div>
+
+      {onQuotePage && (
+        <div className={styles.productRow}>
+          <Field label="Product">
+            <Select
+              key={selectedProduct}
+              name="product"
+              placeholder="Select / Not sure"
+              options={PRODUCT_LINKS}
+              defaultValue={selectedProduct}
+            />
+          </Field>
+        </div>
+      )}
 
       <div className={styles.sizeRow}>
         <Field label="Length">
@@ -155,7 +182,9 @@ export default function QuoteForm({
           name="message"
           rows={4}
           placeholder="Message"
-          defaultValue={subject && quoteMessage(subject)}
+          defaultValue={
+            subject && !selectedProduct ? quoteMessage(subject) : ""
+          }
         />
       </Field>
 

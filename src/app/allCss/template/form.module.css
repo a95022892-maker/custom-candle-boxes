@@ -154,12 +154,15 @@
 
 /* The columns are narrow here, so the hints need the extra room */
 .product .sizeRow input,
-.product .sizeRow select {
+.product .sizeRow select,
+.page .sizeRow input,
+.page .sizeRow select {
   padding-inline: 0.5rem;
   font-size: 0.8rem;
 }
 
-.product .sizeRow input {
+.product .sizeRow input,
+.page .sizeRow input {
   appearance: textfield;
 }
 
@@ -199,4 +202,29 @@
   .product .specRow > :last-child {
     grid-column: 1 / -1;
   }
+}
+
+/* ---------- Quote page version ---------- */
+
+.page .header {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.page .header p {
+  max-width: none;
+}
+
+.productRow {
+  margin-bottom: 0.9rem;
+}
+
+.page .sizeRow input,
+.page .sizeRow select {
+  font-size: 0.88rem;
+}
+
+.page .note {
+  margin-bottom: 0;
+  font-size: 0.95rem;
 }

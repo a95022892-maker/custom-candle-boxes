@@ -24,7 +24,6 @@ import { MAILER_FEATURES, MAILER_FINISHES } from "@/data/mailer-boxes";
 import { PRODUCTS } from "@/data/products";
 import { classNames } from "@/lib/class-names";
 import { prefersReducedMotion } from "@/lib/motion";
-import { QUOTE_SECTION_HREF } from "@/lib/quote";
 import { usePointerTransform } from "@/lib/use-pointer-transform";
 import type {
   Dieline,
@@ -160,7 +159,7 @@ function Hero() {
               SHOP NOW <ButtonArrow />
             </MagneticLink>
             <MagneticLink
-              href={QUOTE_SECTION_HREF}
+              href="/#quote"
               className={buttonClass({ variant: "ghost" })}
             >
               Get a Free Quote
